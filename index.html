@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KKT Solver</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/nerdamer.core.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/Algebra.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/Calculus.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/Solve.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  </head>
+  <body>
+    <div class="bg-glow"></div>
+    <main class="app-shell">
+      <header class="hero">
+        <p class="eyebrow">Engineering Mathematics Mini Project</p>
+        <h1>Karush-Kuhn-Tucker Solver</h1>
+        <p class="subtitle">
+          Build constrained optimization models, solve with KKT conditions, and
+          explore geometry in 2D and 3D.
+        </p>
+        <p class="subtitle">Made by Aarush Nalavade and Vedant Chavan</p>
+      </header>
+
+      <section class="panel" id="input-panel">
+        <div class="panel-header">
+          <h2>Model Input</h2>
+          <div class="action-row">
+            <button id="solve-btn" class="btn btn-primary">Solve &amp; Visualize</button>
+            <button id="reset-btn" class="btn btn-ghost">Reset</button>
+          </div>
+        </div>
+        <div id="input-root"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Solution Steps</h2>
+        <div id="loading" class="loading hidden">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <p>Solving KKT system...</p>
+        </div>
+        <div id="steps-root" class="steps-root"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Graph</h2>
+          <div class="toggle-pill">
+            <button class="toggle-btn active" data-view="2d">2D View</button>
+            <button class="toggle-btn" data-view="3d">3D View</button>
+          </div>
+        </div>
+        <div id="graph-note" class="graph-note">Run solve to generate plots.</div>
+        <div id="plot-2d" class="plot hidden"></div>
+        <div id="plot-3d" class="plot hidden"></div>
+      </section>
+    </main>
+    <script src="./src/kkt.js"></script>
+    <script src="./src/visualization.js"></script>
+    <script src="./src/ui.js"></script>
+    <script src="./src/app.js"></script>
+  </body>
+</html>
